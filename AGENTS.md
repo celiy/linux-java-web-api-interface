@@ -24,4 +24,4 @@ Em resumo, trate como aprendizado sem mastigar muito e fazer tudo vc mesmo expli
 
 Se preferir vc pode criar em uma pasta separada com txt de facil procura o que ja foi feito pra vc n ter que repetir explicaçes de conceitos que já foram explicados.
 
-O código deve ser escrito em inglês, inclusive comentários.
+O código e comentários devem ser escrito em inglês, inclusive comentários.

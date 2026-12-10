@@ -18,7 +18,7 @@ public class CommandLine {
     static String dir = System.getProperty("user.home");
     ErrorHandler errorHandler = new ErrorHandler();
 
-    private StringBuilder runPB() throws Throwable {
+    private StringBuilder runPB() throws RuntimeException {
         ProcessBuilder pb = (args != null)
                 ? new ProcessBuilder(cmd, args)
                 : new ProcessBuilder(cmd);
@@ -45,7 +45,7 @@ public class CommandLine {
             errorHandler.logError(IOEx);
         }
 
-        throw new Throwable("Could not run");
+        throw new RuntimeException("Could not run");
     }
 
     public Map<String, Integer> runCMD(String cmd) {
@@ -53,7 +53,7 @@ public class CommandLine {
 
         try {
             return Map.of(runPB().toString(), 200);
-        } catch (Throwable e) {
+        } catch (RuntimeException e) {
             return Map.of(e.toString(), 500);
         }
     }
@@ -64,12 +64,16 @@ public class CommandLine {
 
         try {
             return Map.of(runPB().toString(), 200);
-        } catch (Throwable e) {
+        } catch (RuntimeException e) {
             return Map.of(e.toString(), 500);
         }
     }
 
     public void setDir(String dir) {
         CommandLine.dir = dir;
+    }
+
+    public String getDir() {
+        return dir;
     }
 }
